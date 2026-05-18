@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enobio Dx — CPT Code Billing Guide for US Clinical Accounts</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --white: #ffffff;
+    --ink: #1c1a17;
+    --mid: #5c5648;
+    --dim: #9c9487;
+    --rule: #ddd8ce;
+    --accent: #1b4d6e;
+    --accent2: #c94a1a;
+    --green: #1a5c38;
+    --amber: #a86918;
+    --highlight: #eef3f8;
+    --highlight2: #fdf3ee;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .mast {
+    background: var(--accent);
+    color: #fff;
+    padding: 52px 64px 44px;
+    border-bottom: 4px solid var(--accent2);
+    position: relative;
+    overflow: hidden;
+  }
+  .mast::after {
+    content: 'CPT';
+    position: absolute;
+    right: 40px;
+    top: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 120px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: -6px;
+    pointer-events: none;
+  }
+  .doc-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 14px; }
+  .mast h1 { font-family: 'Newsreader', serif; font-size: 38px; font-weight: 400; line-height: 1.15; max-width: 640px; margin-bottom: 10px; }
+  .mast-sub { color: rgba(255,255,255,0.55); font-size: 13px; max-width: 540px; line-height: 1.6; margin-bottom: 28px; }
+  .disclaimer-box { background: rgba(201,74,26,0.2); border: 1px solid rgba(201,74,26,0.4); border-radius: 4px; padding: 12px 16px; font-size: 12px; color: rgba(255,255,255,0.75); max-width: 680px; line-height: 1.55; }
+  .disclaimer-box strong { color: #ff9a7a; font-weight: 500; }
+
+  .body { max-width: 920px; margin: 0 auto; padding: 0 52px 80px; }
+  .section { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--rule); }
+  .sec-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .sec-title { font-family: 'Newsreader', serif; font-size: 24px; font-weight: 400; color: var(--ink); margin-bottom: 6px; line-height: 1.2; }
+  .sec-deck { font-size: 13px; color: var(--mid); max-width: 640px; line-height: 1.65; margin-bottom: 20px; }
+
+  .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .code-card { background: var(--white); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .code-card.primary { border-top: 3px solid var(--accent); }
+  .code-card.secondary { border-top: 3px solid var(--accent2); }
+  .code-card.amber { border-top: 3px solid var(--amber); }
+  .code-card.green { border-top: 3px solid var(--green); }
+  .cc-head { padding: 14px 18px 10px; border-bottom: 1px solid var(--rule); background: #f9f8f5; display: flex; align-items: flex-start; gap: 14px; }
+  .cpt-num { font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: var(--accent); line-height: 1; white-space: nowrap; }
+  .cpt-title { font-weight: 500; font-size: 13px; color: var(--ink); line-height: 1.4; }
+  .cpt-subtitle { font-size: 12px; color: var(--mid); margin-top: 2px; font-style: italic; }
+  .cc-body { padding: 14px 18px; }
+  .cc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 5px 0; border-bottom: 1px solid rgba(221,216,206,0.5); font-size: 12.5px; }
+  .cc-row:last-child { border-bottom: none; }
+  .cc-key { color: var(--dim); font-size: 12px; }
+  .cc-val { font-weight: 500; color: var(--ink); text-align: right; font-size: 12.5px; }
+  .cc-val.money { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--green); }
+  .cc-val.tag { background: var(--highlight); color: var(--accent); padding: 1px 7px; border-radius: 3px; font-size: 11px; font-family: 'IBM Plex Mono', monospace; }
+  .cc-note { margin-top: 10px; padding: 8px 12px; background: var(--highlight); border-radius: 4px; font-size: 11.5px; color: var(--mid); line-height: 1.5; }
+
+  .mod-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+  .mod-table thead tr { background: var(--accent); color: white; }
+  .mod-table th { padding: 10px 14px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 500; }
+  .mod-table td { padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.55; }
+  .mod-table tbody tr:nth-child(even) { background: #f9f8f5; }
+  .mod-code { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .mod-name { font-weight: 500; color: var(--ink); font-size: 13px; }
+  .mod-when { color: var(--mid); font-size: 12px; }
+  .mod-enobio { color: var(--accent2); font-size: 12px; font-style: italic; }
+
+  .callout { padding: 14px 18px; border-radius: 5px; font-size: 13px; line-height: 1.65; margin-top: 16px; }
+  .callout strong { font-weight: 600; }
+  .c-blue { background: var(--highlight); border-left: 3px solid var(--accent); color: #1a3a55; }
+  .c-blue strong { color: var(--accent); }
+  .c-red { background: var(--highlight2); border-left: 3px solid var(--accent2); color: #4d2010; }
+  .c-red strong { color: var(--accent2); }
+  .c-green { background: #edf5ee; border-left: 3px solid var(--green); color: #1a3a22; }
+  .c-green strong { color: var(--green); }
+  .c-amber { background: #fdf6e8; border-left: 3px solid var(--amber); color: #3d2808; }
+  .c-amber strong { color: var(--amber); }
+
+  .flow { display: flex; flex-direction: column; gap: 2px; margin-top: 16px; }
+  .flow-step { display: grid; grid-template-columns: 36px 1fr; gap: 16px; align-items: start; }
+  .flow-num { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: white; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; flex-shrink: 0; margin-top: 6px; }
+  .flow-connector-wrap { grid-column: 1; display: flex; justify-content: center; height: 20px; }
+  .flow-content { background: var(--white); border: 1px solid var(--rule); border-radius: 5px; padding: 12px 16px; margin-top: 4px; }
+  .flow-title { font-weight: 500; font-size: 13.5px; color: var(--ink); margin-bottom: 3px; }
+  .flow-desc { font-size: 12.5px; color: var(--mid); line-height: 1.55; }
+
+  .denial-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 12.5px; }
+  .denial-table th { font-family: 'IBM Plex Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; padding: 9px 14px; text-align: left; background: #2a1a0f; color: #ff9a7a; border-bottom: 2px solid var(--accent2); }
+  .denial-table td { padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.55; }
+  .denial-table tbody tr:nth-child(even) { background: #f9f8f5; }
+  .denial-cause { font-weight: 500; color: var(--accent2); }
+  .denial-fix { color: var(--green); font-weight: 500; }
+  .denial-desc { color: var(--mid); font-size: 12px; }
+
+  /* ROI section */
+  .roi-main { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--rule); border-radius: 6px 6px 0 0; overflow: hidden; margin-top: 16px; }
+  .roi-cell { padding: 18px 16px; border-right: 1px solid var(--rule); background: var(--white); text-align: center; }
+  .roi-cell:last-child { border-right: none; }
+  .roi-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dim); margin-bottom: 6px; }
+  .roi-val { font-family: 'Newsreader', serif; font-size: 26px; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+  .roi-sub { font-size: 11px; color: var(--dim); }
+
+  .roi-detail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--rule); border-top: none; border-radius: 0 0 6px 6px; overflow: hidden; }
+  .roi-d-cell { padding: 12px 16px; border-right: 1px solid var(--rule); background: #edf5ee; text-align: center; }
+  .roi-d-cell:last-child { border-right: none; }
+  .roi-d-val { font-family: 'Newsreader', serif; font-size: 22px; color: var(--green); line-height: 1; margin-bottom: 4px; display: block; }
+  .roi-d-label { font-size: 10px; color: var(--mid); }
+
+  @media (max-width: 700px) {
+    .code-grid { grid-template-columns: 1fr; }
+    .roi-main, .roi-detail { grid-template-columns: repeat(2, 1fr); }
+    .body { padding: 0 20px 60px; }
+    .mast { padding: 40px 24px 36px; }
+    .mast h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <div class="doc-label">Enobio Dx · US Clinical Accounts · 2025–2026</div>
+  <h1>CPT Code Billing Guide<br>for EEG with Enobio Dx</h1>
+  <p class="mast-sub">A complete billing reference for US clinical accounts — neurology clinics, outpatient centres, and hospital departments using Enobio Dx (20-channel). FDA 510(k) cleared. Device price: $20,395 including 3-year warranty. 5-year device lifetime.</p>
+  <div class="disclaimer-box">
+    <strong>Important:</strong> This guide is for informational purposes only and does not constitute legal or billing advice. Reimbursement rates vary by payer, contract, and geography. Clinicians are solely responsible for compliance with Medicare and other payer policies. Always verify current rates with the CMS Physician Fee Schedule lookup tool at cms.gov. Figures shown reflect CY 2025 Medicare national average rates — commercial payers typically reimburse 10–40% higher.
+  </div>
+</div>
+
+<div class="body">
+
+  <div class="section">
+    <div class="sec-label">01 · Core Codes</div>
+    <div class="sec-title">Routine EEG Codes — The Enobio Dx Primary Set</div>
+    <p class="sec-deck">These five codes cover the vast majority of Enobio Dx clinical use cases. Code selection depends on two variables: (1) recording duration and (2) patient's physiological state during recording. Both must be documented precisely in the NIC2 report.</p>
+
+    <div class="code-grid">
+
+      <div class="code-card primary">
+        <div class="cc-head">
+          <div><div class="cpt-num">95816</div></div>
+          <div>
+            <div class="cpt-title">EEG, awake and drowsy</div>
+            <div class="cpt-subtitle">Most commonly used outpatient code</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key">Duration</span><span class="cc-val">20–40 minutes</span></div>
+          <div class="cc-row"><span class="cc-key">Patient state</span><span class="cc-val">Awake + drowsy (not asleep)</span></div>
+          <div class="cc-row"><span class="cc-key">Medicare global rate</span><span class="cc-val money">~$375–$390</span></div>
+          <div class="cc-row"><span class="cc-key">Technical component (TC)</span><span class="cc-val money">~$315–$330</span></div>
+          <div class="cc-row"><span class="cc-key">Professional component (26)</span><span class="cc-val money">~$55–$60</span></div>
+          <div class="cc-row"><span class="cc-key">Enobio Dx setting</span><span class="cc-val tag">Clinic / Office</span></div>
+          <div class="cc-note">Use when patient becomes drowsy but does not achieve full sleep. If patient falls asleep during the study, switch to 95819. Document exact start/stop times and patient state at each interval. NIC2 timestamps serve as your documentation anchor.</div>
+        </div>
+      </div>
+
+      <div class="code-card primary">
+        <div class="cc-head">
+          <div><div class="cpt-num">95819</div></div>
+          <div>
+            <div class="cpt-title">EEG, awake and asleep</div>
+            <div class="cpt-subtitle">Highest Medicare reimbursement in routine set</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key">Duration</span><span class="cc-val">20–40 minutes</span></div>
+          <div class="cc-row"><span class="cc-key">Patient state</span><span class="cc-val">Awake + confirmed sleep achieved</span></div>
+          <div class="cc-row"><span class="cc-key">Medicare global rate</span><span class="cc-val money">~$430–$450</span></div>
+          <div class="cc-row"><span class="cc-key">Technical component (TC)</span><span class="cc-val money">~$375–$395</span></div>
+          <div class="cc-row"><span class="cc-key">Professional component (26)</span><span class="cc-val money">~$55–$60</span></div>
+          <div class="cc-row"><span class="cc-key">Enobio Dx setting</span><span class="cc-val tag">Clinic / Office</span></div>
+          <div class="cc-note">Highest reimbursing routine EEG code. Permissible to use 95819 if sleep was intended but not achieved, provided the attempt is documented. Record sleep epoch timestamps. Aim for sleep-deprived protocols where clinically appropriate to maximise this code.</div>
+        </div>
+      </div>
+
+      <div class="code-card secondary">
+        <div class="cc-head">
+          <div><div class="cpt-num">95812</div></div>
+          <div>
+            <div class="cpt-title">Extended EEG, 41–60 minutes</div>
+            <div class="cpt-subtitle">When additional monitoring time is clinically indicated</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key">Duration</span><span class="cc-val">41–60 minutes</span></div>
+          <div class="cc-row"><span class="cc-key">Patient state</span><span class="cc-val">Any</span></div>
+          <div class="cc-row"><span class="cc-key">Medicare global rate</span><span class="cc-val money">~$345–$360</span></div>
+          <div class="cc-row"><span class="cc-key">Technical component (TC)</span><span class="cc-val money">~$285–$300</span></div>
+          <div class="cc-row"><span class="cc-key">Professional component (26)</span><span class="cc-val money">~$55–$60</span></div>
+          <div class="cc-row"><span class="cc-key">Enobio Dx setting</span><span class="cc-val tag">Clinic / Outpatient</span></div>
+          <div class="cc-note">⚠️ Counter-intuitively reimburses LESS than 95816 under Medicare. Use only when the study genuinely requires 41–60 minutes. Document the specific clinical reason for extended duration. Never extend purely for billing optimisation.</div>
+        </div>
+      </div>
+
+      <div class="code-card secondary">
+        <div class="cc-head">
+          <div><div class="cpt-num">95813</div></div>
+          <div>
+            <div class="cpt-title">Extended EEG, 61–119 minutes</div>
+            <div class="cpt-subtitle">Captures complex or infrequent events</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key">Duration</span><span class="cc-val">61–119 minutes</span></div>
+          <div class="cc-row"><span class="cc-key">Patient state</span><span class="cc-val">Any</span></div>
+          <div class="cc-row"><span class="cc-key">Medicare global rate</span><span class="cc-val money">~$425–$440</span></div>
+          <div class="cc-row"><span class="cc-key">Technical component (TC)</span><span class="cc-val money">~$340–$355</span></div>
+          <div class="cc-row"><span class="cc-key">Professional component (26)</span><span class="cc-val money">~$82–$92</span></div>
+          <div class="cc-row"><span class="cc-key">Enobio Dx setting</span><span class="cc-val tag">Clinic / Hospital Dept.</span></div>
+          <div class="cc-note">Highest professional component in the routine set. Enobio 20-channel supports extended multi-domain studies. Clinical justification for duration is mandatory — document in the referral order and the interpretation report.</div>
+        </div>
+      </div>
+
+      <div class="code-card amber">
+        <div class="cc-head">
+          <div><div class="cpt-num">95822</div></div>
+          <div>
+            <div class="cpt-title">EEG, coma or sleep only</div>
+            <div class="cpt-subtitle">Unresponsive patients or sleep-only recording</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key">Duration</span><span class="cc-val">20–40 minutes</span></div>
+          <div class="cc-row"><span class="cc-key">Patient state</span><span class="cc-val">Coma or sleep only (no awake state)</span></div>
+          <div class="cc-row"><span class="cc-key">Medicare global rate</span><span class="cc-val money">~$415–$430</span></div>
+          <div class="cc-row"><span class="cc-key">Technical component (TC)</span><span class="cc-val money">~$358–$375</span></div>
+          <div class="cc-row"><span class="cc-key">Professional component (26)</span><span class="cc-val money">~$55–$60</span></div>
+          <div class="cc-row"><span class="cc-key">Enobio Dx setting</span><span class="cc-val tag">ICU / Inpatient / Clinic</span></div>
+          <div class="cc-note">Used for sedated patients and post-ictal states. Do not use if the patient exhibits any wakefulness — switch to 95816 or 95819. ICD-10 documentation must clearly support the coma/sleep-only clinical necessity.</div>
+        </div>
+      </div>
+
+      <div class="code-card green">
+        <div class="cc-head">
+          <div><div class="cpt-num">95950 / 95953</div></div>
+          <div>
+            <div class="cpt-title">Ambulatory EEG — 24-hour home / mobile</div>
+            <div class="cpt-subtitle">Enobio Dx portable advantage — eliminates patient transfer</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key">95950</span><span class="cc-val">Ambulatory, attended setup &amp; removal</span></div>
+          <div class="cc-row"><span class="cc-key">95953</span><span class="cc-val">Ambulatory, unattended recording</span></div>
+          <div class="cc-row"><span class="cc-key">Prerequisite — mandatory</span><span class="cc-val">Prior routine EEG within 12 months</span></div>
+          <div class="cc-row"><span class="cc-key">Prior EEG claim</span><span class="cc-val">Must be submitted to Medicare</span></div>
+          <div class="cc-row"><span class="cc-key">Enobio Dx setting</span><span class="cc-val tag">Home / Ambulatory / Mobile</span></div>
+          <div class="cc-note">Enobio Dx's wireless portability is ideal here. Many facilities currently transfer patients to specialist centres for ambulatory EEG. Enobio eliminates that transfer cost and generates this reimbursement in-house. The prior routine EEG requirement means 95816/95819 must be billed first — do not skip this step.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="callout c-amber">
+      <strong>Critical rate warning — 95812 vs 95816:</strong> A 20–40 minute awake/drowsy study (95816, ~$383) reimburses more than a 41–60 minute extended study (95812, ~$352) under Medicare. Longer recording time does not automatically mean higher payment. Only extend the study beyond 40 minutes when clinically necessary — never for billing optimisation.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">02 · Extended Monitoring</div>
+    <div class="sec-title">Long-Term EEG Codes — Studies Over 2 Hours</div>
+    <p class="sec-deck">For recordings exceeding 2 hours, the coding system splits into separate technical (95700 series) and professional (95717–95726) components billed independently. Enobio Dx's wireless capability and multi-day recording support make it well-suited for these studies.</p>
+
+    <div class="code-grid">
+      <div class="code-card primary">
+        <div class="cc-head">
+          <div><div class="cpt-num">95700</div></div>
+          <div>
+            <div class="cpt-title">EEG monitoring hookup &amp; initial setup</div>
+            <div class="cpt-subtitle">Technical component — setup fee, billed once per episode</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key">Component</span><span class="cc-val">Technical only</span></div>
+          <div class="cc-row"><span class="cc-key">Modifier</span><span class="cc-val">-TC or none (freestanding lab)</span></div>
+          <div class="cc-row"><span class="cc-key">Minimum channels required</span><span class="cc-val">≥8 (ACNS standard)</span></div>
+          <div class="cc-row"><span class="cc-key">Enobio Dx compatibility</span><span class="cc-val tag">Enobio 20-channel</span></div>
+          <div class="cc-note">Billed once per monitoring episode regardless of total duration. Required as the foundational code when billing any long-term technical service (95705–95716). Enobio Dx setup time under 20 minutes enables efficient throughput.</div>
+        </div>
+      </div>
+
+      <div class="code-card primary">
+        <div class="cc-head">
+          <div><div class="cpt-num">95705–95716</div></div>
+          <div>
+            <div class="cpt-title">Long-term EEG monitoring (technical)</div>
+            <div class="cpt-subtitle">2-hour increments, with or without video</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key">Code range</span><span class="cc-val">6 pairs — 12 total codes</span></div>
+          <div class="cc-row"><span class="cc-key">Variables</span><span class="cc-val">Video vs. no video; attended vs. unattended</span></div>
+          <div class="cc-row"><span class="cc-key">Duration increments</span><span class="cc-val">2–12 hrs · 12–26 hrs · &gt;26 hrs</span></div>
+          <div class="cc-row"><span class="cc-key">Medicare range</span><span class="cc-val money">$80–$420 depending on variant</span></div>
+          <div class="cc-note">Attended-with-video codes reimburse highest. NIC2's video capture supports attended-with-video coding. Document technologist presence and video timestamps meticulously — this is an audit target for Medicare contractors.</div>
+        </div>
+      </div>
+
+      <div class="code-card secondary">
+        <div class="cc-head">
+          <div><div class="cpt-num">95717–95726</div></div>
+          <div>
+            <div class="cpt-title">Long-term EEG monitoring (professional)</div>
+            <div class="cpt-subtitle">Physician interpretation — must use modifier -26</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key">Component</span><span class="cc-val">Professional only</span></div>
+          <div class="cc-row"><span class="cc-key">Modifier required</span><span class="cc-val">Modifier -26</span></div>
+          <div class="cc-row"><span class="cc-key">Who bills</span><span class="cc-val">Interpreting neurologist</span></div>
+          <div class="cc-row"><span class="cc-key">Medicare range</span><span class="cc-val money">$50–$200 depending on variant</span></div>
+          <div class="cc-row"><span class="cc-key">Cloud portal benefit</span><span class="cc-val tag">Remote interpretation</span></div>
+          <div class="cc-note">The Enobio cloud portal enables remote neurologist access — the interpreting physician does not need to be on-site. This is the billing mechanism for the remote reading service model and substantially expands which facilities can offer long-term EEG.</div>
+        </div>
+      </div>
+
+      <div class="code-card amber">
+        <div class="cc-head">
+          <div><div class="cpt-num">95717 / 95718</div></div>
+          <div>
+            <div class="cpt-title">LTM 2–12 hrs professional — with / without video</div>
+            <div class="cpt-subtitle">Most applicable long-term professional code for clinic use</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key">95717</span><span class="cc-val">2–12 hrs, without video</span></div>
+          <div class="cc-row"><span class="cc-key">95718</span><span class="cc-val">2–12 hrs, with video</span></div>
+          <div class="cc-row"><span class="cc-key">Modifier required</span><span class="cc-val">-26 on both</span></div>
+          <div class="cc-row"><span class="cc-key">Medicare professional rate</span><span class="cc-val money">~$50–$90 per code</span></div>
+          <div class="cc-note">Bill in addition to the technical component (95705 + 95705–95716). These are the codes your interpreting neurologist will bill for cloud-based remote reads of Enobio studies exceeding 2 hours. Pair with the technical component billed by the facility.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">03 · Modifiers</div>
+    <div class="sec-title">Essential Modifiers for Enobio Dx Clinical Practice</div>
+
+    <table class="mod-table">
+      <thead>
+        <tr>
+          <th>Modifier</th>
+          <th>Name</th>
+          <th>When to use</th>
+          <th>Enobio Dx context</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="mod-code">-26</span></td>
+          <td><div class="mod-name">Professional Component</div></td>
+          <td><div class="mod-when">When the interpreting physician does not own or operate the recording equipment. Bills physician work only.</div></td>
+          <td><div class="mod-enobio">Use when neurologist reads Enobio recordings remotely via cloud portal. Critical for the remote reading service billing model.</div></td>
+        </tr>
+        <tr>
+          <td><span class="mod-code">-TC</span></td>
+          <td><div class="mod-name">Technical Component</div></td>
+          <td><div class="mod-when">When the facility performs the recording but a different physician performs interpretation. Bills recording and equipment only.</div></td>
+          <td><div class="mod-enobio">Clinic operates Enobio and bills -TC; remote neurologist bills -26 separately. The most common split in a cloud-portal reading service workflow.</div></td>
+        </tr>
+        <tr>
+          <td><span class="mod-code">-59</span></td>
+          <td><div class="mod-name">Distinct Procedural Service</div></td>
+          <td><div class="mod-when">When two procedures are performed on the same patient on the same day and are genuinely distinct — prevents bundling denial.</div></td>
+          <td><div class="mod-enobio">Apply when Enobio Dx study is same-day as another billable service (EMG, nerve conduction). Documents clinical separation.</div></td>
+        </tr>
+        <tr>
+          <td><span class="mod-code">-52</span></td>
+          <td><div class="mod-name">Reduced Services</div></td>
+          <td><div class="mod-when">When a service is partially reduced or curtailed. Use sparingly and only when clinically genuine — payers may reduce payment further.</div></td>
+          <td><div class="mod-enobio">May apply if an ambulatory study is unexpectedly terminated early by the patient. Document the clinical reason for curtailment.</div></td>
+        </tr>
+        <tr>
+          <td><span class="mod-code">-GQ</span></td>
+          <td><div class="mod-name">Via Asynchronous Telehealth</div></td>
+          <td><div class="mod-when">For store-and-forward telehealth: physician reviews data captured and transmitted previously, not in real time.</div></td>
+          <td><div class="mod-enobio">Applies when neurologist reviews stored Enobio cloud EEG data remotely after recording. Check current Medicare telehealth rules for applicability — these change annually.</div></td>
+        </tr>
+        <tr>
+          <td><span class="mod-code">-95</span></td>
+          <td><div class="mod-name">Synchronous Telehealth</div></td>
+          <td><div class="mod-when">Real-time interactive telehealth: patient and provider connected simultaneously via audio/video.</div></td>
+          <td><div class="mod-enobio">Applies when the Enobio cloud portal is used for live remote monitoring with the neurologist actively viewing and communicating with the patient in real time.</div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout c-red">
+      <strong>Most common modifier error:</strong> Billing a global code (no modifier) when recording and interpretation are performed by different entities. If the clinic operates the Enobio and a neurologist reads remotely, the clinic must bill -TC and the neurologist must bill -26. Billing the global code from either entity alone results in either an overpayment demand or a denial. This is the most frequent audit finding in split-billing EEG practices.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">04 · Medical Necessity</div>
+    <div class="sec-title">ICD-10 Diagnosis Codes — Establishing Medical Necessity</div>
+    <p class="sec-deck">Every EEG claim requires a supporting ICD-10 diagnosis code. The diagnosis must appear on the claim and match the clinical documentation. Medicare contractors use Local Coverage Determinations (LCDs) to define which diagnoses support EEG reimbursement in each region.</p>
+
+    <div class="code-grid">
+      <div class="code-card primary">
+        <div class="cc-head"><div><div class="cpt-num" style="font-size:15px;">Epilepsy / Seizures</div></div></div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">G40.909</span><span class="cc-val" style="font-size:12px;">Epilepsy, unspecified — most common initial code</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">G40.301</span><span class="cc-val" style="font-size:12px;">Generalised idiopathic epilepsy, intractable</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">G40.201</span><span class="cc-val" style="font-size:12px;">Localisation-related epilepsy, intractable</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">R56.9</span><span class="cc-val" style="font-size:12px;">Unspecified convulsions (new-onset seizure)</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">G40.0–G40.9</span><span class="cc-val" style="font-size:12px;">Full epilepsy range — use most specific</span></div>
+          <div class="cc-note">"Intractable" requires documentation that ≥2 medications have failed. Use the most specific code supported by the clinical record.</div>
+        </div>
+      </div>
+      <div class="code-card primary">
+        <div class="cc-head"><div><div class="cpt-num" style="font-size:15px;">Syncope / Altered Consciousness</div></div></div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">R55</span><span class="cc-val" style="font-size:12px;">Syncope and collapse</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">G93.40</span><span class="cc-val" style="font-size:12px;">Encephalopathy, unspecified</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">R41.3</span><span class="cc-val" style="font-size:12px;">Other amnesia</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">R41.89</span><span class="cc-val" style="font-size:12px;">Other specified cognitive symptoms</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">R41.0</span><span class="cc-val" style="font-size:12px;">Disorientation, unspecified</span></div>
+          <div class="cc-note">EEG to differentiate neurological from cardiac or psychogenic syncope. Document that EEG was ordered to exclude an epileptic aetiology.</div>
+        </div>
+      </div>
+      <div class="code-card secondary">
+        <div class="cc-head"><div><div class="cpt-num" style="font-size:15px;">TBI / Post-Concussion</div></div></div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">S09.90XA</span><span class="cc-val" style="font-size:12px;">Unspecified head injury — initial encounter</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">F07.81</span><span class="cc-val" style="font-size:12px;">Post-concussion syndrome</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">G40.909</span><span class="cc-val" style="font-size:12px;">Post-TBI epilepsy (pair with TBI code)</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">G93.3</span><span class="cc-val" style="font-size:12px;">Post-viral fatigue syndrome</span></div>
+          <div class="cc-note">Document post-TBI seizure risk explicitly. EEG coverage for TBI is well-supported when seizure concern is documented. 15% of moderate TBI patients develop post-traumatic epilepsy.</div>
+        </div>
+      </div>
+      <div class="code-card secondary">
+        <div class="cc-head"><div><div class="cpt-num" style="font-size:15px;">Cognitive / Neurodegenerative</div></div></div>
+        <div class="cc-body">
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">G30.9</span><span class="cc-val" style="font-size:12px;">Alzheimer's disease, unspecified</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">F02.80</span><span class="cc-val" style="font-size:12px;">Dementia in conditions classified elsewhere</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">G31.09</span><span class="cc-val" style="font-size:12px;">Frontotemporal dementia, NOS</span></div>
+          <div class="cc-row"><span class="cc-key" style="font-family:IBM Plex Mono,monospace;font-size:11px;">R41.81</span><span class="cc-val" style="font-size:12px;">Age-related cognitive decline</span></div>
+          <div class="cc-note">Coverage varies by payer. Document the specific clinical question: "rule out subclinical seizure activity contributing to cognitive decline." Not routinely covered without explicit justification.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout c-blue">
+      <strong>LCD compliance:</strong> Medicare MACs publish Local Coverage Determinations specifying which ICD-10 codes support EEG reimbursement. Key MACs: Novitas, NGS, WPS, CGS, Palmetto. Always verify your ICD-10 code appears on your MAC's current approved list. Download at cms.gov.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">05 · Claim Workflow</div>
+    <div class="sec-title">Step-by-Step Claim Submission — Every Enobio Dx Study</div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <div class="flow-title">Pre-authorisation check — before scheduling</div>
+          <div class="flow-desc">Routine EEGs (95816, 95819) typically do not require prior authorisation under Medicare. Many commercial plans (Aetna, UHC, Cigna) require prior auth for extended monitoring (95812, 95813) and ambulatory EEG (95950, 95953). Failure to obtain required auth is an automatic denial that cannot be appealed on clinical grounds.</div>
+        </div>
+      </div>
+      <div class="flow-step"><div class="flow-connector-wrap"><div style="width:2px;height:20px;background:var(--rule);margin:0 17px;"></div></div></div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <div class="flow-title">Select the correct CPT code before the study begins</div>
+          <div class="flow-desc">Choose the provisional code based on the intended study. Adjust after the study based on what was actually achieved (e.g., patient didn't fall asleep → bill 95816 not 95819). The final code must match the documented study, not the intention.</div>
+        </div>
+      </div>
+      <div class="flow-step"><div class="flow-connector-wrap"><div style="width:2px;height:20px;background:var(--rule);margin:0 17px;"></div></div></div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <div class="flow-title">Document during the study — not after</div>
+          <div class="flow-desc">Required: (a) Exact start and stop time — NIC2 timestamps serve as your record. (b) Patient's physiological state at each stage with timestamps. (c) Activation procedures performed — hyperventilation, photic stimulation — document if omitted and why. (d) Number of channels recorded. (e) Technical quality notes. The NIC2 report must incorporate these timestamps explicitly.</div>
+        </div>
+      </div>
+      <div class="flow-step"><div class="flow-connector-wrap"><div style="width:2px;height:20px;background:var(--rule);margin:0 17px;"></div></div></div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-content">
+          <div class="flow-title">Physician interpretation and signed report</div>
+          <div class="flow-desc">A separately identifiable, signed physician interpretation is required for all EEG codes. It must: (a) describe the patient's state throughout the study, (b) interpret the findings clinically, (c) be signed and dated by the interpreting physician. Stamped signatures are not acceptable. Complete before claim submission.</div>
+        </div>
+      </div>
+      <div class="flow-step"><div class="flow-connector-wrap"><div style="width:2px;height:20px;background:var(--rule);margin:0 17px;"></div></div></div>
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-content">
+          <div class="flow-title">Apply correct modifiers and confirm billing entity</div>
+          <div class="flow-desc">Same entity (records AND interprets) → bill globally (no modifier). Different entities → facility bills -TC, physician bills -26 separately. Remote/telehealth interpretation → add -GQ or -95. Same-day with another procedure → add -59.</div>
+        </div>
+      </div>
+      <div class="flow-step"><div class="flow-connector-wrap"><div style="width:2px;height:20px;background:var(--rule);margin:0 17px;"></div></div></div>
+      <div class="flow-step">
+        <div class="flow-num">6</div>
+        <div class="flow-content">
+          <div class="flow-title">Submit claim electronically</div>
+          <div class="flow-desc">Include: CPT code, ICD-10 diagnosis codes, date of service, place of service (11=office, 22=outpatient hospital, 12=home for ambulatory), NPI of performing and ordering provider, and all applicable modifiers. Submit via clearinghouse. Most claims process within 14–30 days.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">06 · Denial Prevention</div>
+    <div class="sec-title">Top Denial Causes and How to Prevent Them</div>
+
+    <table class="denial-table">
+      <thead>
+        <tr>
+          <th>Denial Cause</th>
+          <th>Description</th>
+          <th>Prevention</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="denial-cause">Wrong code for duration</div></td>
+          <td><div class="denial-desc">Billing 95816 for a 45-minute study. Duration in the record contradicts the code billed.</div></td>
+          <td><div class="denial-fix">Document exact start/stop times via NIC2. Code based on actual recorded duration, not planned duration.</div></td>
+        </tr>
+        <tr>
+          <td><div class="denial-cause">Missing modifier (-26 / -TC)</div></td>
+          <td><div class="denial-desc">Global code billed when recording and interpretation are by different entities. Creates overpayment or denial.</div></td>
+          <td><div class="denial-fix">Confirm the performing/interpreting entity split before every claim. Remote reads always need -26/-TC split. Build a checklist into the billing workflow.</div></td>
+        </tr>
+        <tr>
+          <td><div class="denial-cause">ICD-10 code not on LCD list</div></td>
+          <td><div class="denial-desc">Diagnosis code not on the MAC's approved list for EEG. Common with non-specific codes used without additional justification.</div></td>
+          <td><div class="denial-fix">Download your MAC's current LCD. Maintain approved ICD-10 list at the point of charge entry. Verify before every submission.</div></td>
+        </tr>
+        <tr>
+          <td><div class="denial-cause">No signed interpretation report</div></td>
+          <td><div class="denial-desc">Professional component billed but signed report not available on audit. Auto-denied.</div></td>
+          <td><div class="denial-fix">Require signed NIC2 report before claim submission. No exceptions. Stamped signatures rejected by Medicare.</div></td>
+        </tr>
+        <tr>
+          <td><div class="denial-cause">Ambulatory EEG without prior routine EEG</div></td>
+          <td><div class="denial-desc">95950/95953 submitted without a prior routine EEG on file with Medicare within 12 months.</div></td>
+          <td><div class="denial-fix">Check patient's claims history before scheduling. If no prior EEG exists, schedule a routine study first — it generates revenue and satisfies the prerequisite.</div></td>
+        </tr>
+        <tr>
+          <td><div class="denial-cause">Place of service mismatch</div></td>
+          <td><div class="denial-desc">Claim uses POS 11 (office) but study performed in a hospital outpatient department (POS 22). Different fee schedules apply.</div></td>
+          <td><div class="denial-fix">Code place of service based on where the patient physically received the service. Enobio's portability means multiple settings are possible — code each correctly.</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">07 · Revenue Potential</div>
+    <div class="sec-title">Annual Revenue Potential per Enobio Dx Device</div>
+    <p class="sec-deck">Based on Medicare national average rates and typical outpatient clinic volumes. Commercial payers typically reimburse 10–40% higher. Device price: $20,395 including 3-year warranty. Device lifetime: 5 years.</p>
+
+    <div class="roi-main">
+      <div class="roi-cell">
+        <div class="roi-label">Studies / month (moderate use)</div>
+        <div class="roi-val">20</div>
+        <div class="roi-sub">4–5 per week</div>
+      </div>
+      <div class="roi-cell">
+        <div class="roi-label">Avg. Medicare reimbursement / study</div>
+        <div class="roi-val">$420</div>
+        <div class="roi-sub">Mix of 95816 / 95819 (global)</div>
+      </div>
+      <div class="roi-cell">
+        <div class="roi-label">Annual gross EEG billing revenue</div>
+        <div class="roi-val">$100.8K</div>
+        <div class="roi-sub">20 studies × $420 × 12 months</div>
+      </div>
+      <div class="roi-cell">
+        <div class="roi-label">Enobio Dx device price (incl. 3-yr warranty)</div>
+        <div class="roi-val">$20,395</div>
+        <div class="roi-sub">5-year device lifetime</div>
+      </div>
+    </div>
+
+    <div class="roi-detail">
+      <div class="roi-d-cell">
+        <span class="roi-d-val">&lt;3 months</span>
+        <span class="roi-d-label">Hardware payback at 20 studies/month</span>
+      </div>
+      <div class="roi-d-cell">
+        <span class="roi-d-val">$504K</span>
+        <span class="roi-d-label">5-year cumulative billing revenue per device</span>
+      </div>
+      <div class="roi-d-cell">
+        <span class="roi-d-val">25×</span>
+        <span class="roi-d-label">Return on device investment over 5 years</span>
+      </div>
+      <div class="roi-d-cell">
+        <span class="roi-d-val">$151K/yr</span>
+        <span class="roi-d-label">Revenue at 30 studies/month (high use)</span>
+      </div>
+    </div>
+
+    <div class="callout c-green">
+      <strong>The procurement conversation closer:</strong> At 20 studies/month, a single Enobio Dx device generates $100,800 in annual gross EEG billing revenue against a device cost of $20,395 — less than 3 months to payback. Over the 5-year device lifetime, the cumulative billing potential is approximately $504,000 — a 25× return on the hardware investment at Medicare rates alone. At a commercial payer mix (typical for private neurology practices), this figure rises to $570K–$655K. Use these numbers in every hospital and clinic procurement conversation.
+    </div>
+
+    <div class="callout c-blue" style="margin-top:12px;">
+      <strong>For your account representative:</strong> The billing uncertainty is why many clinicians hesitate to order EEGs on portable devices. Walking the billing team through this guide — especially the CPT code selection logic, the modifier rules, and the pre-auth checklist — removes that hesitation. Clinicians who understand how to bill for Enobio Dx studies consistently achieve higher utilisation rates and faster return on device investment.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
